@@ -24,7 +24,7 @@ curl -sS http://127.0.0.1:4242/v1/release/readiness
 Web runtime entry shell with guided onboarding and mode navigation.
 
 ```bash {image}
-/Users/jasonlovell/AI/Runwright/docs/demos/assets/runtime-home.png
+docs/demos/assets/runtime-home.png
 ```
 
 ![2a98b221-2026-02-23](2a98b221-2026-02-23.png)
@@ -32,7 +32,7 @@ Web runtime entry shell with guided onboarding and mode navigation.
 Contextual help panel state captured for onboarding/recovery guidance evidence.
 
 ```bash {image}
-/Users/jasonlovell/AI/Runwright/docs/demos/assets/runtime-help.png
+docs/demos/assets/runtime-help.png
 ```
 
 ![c84ef6b9-2026-02-23](c84ef6b9-2026-02-23.png)

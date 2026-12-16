@@ -146,7 +146,7 @@ const SaveRequestSchema = z.object({
   profileId: z.string().min(1),
   strategy: z.enum(["last-write-wins", "manual-merge", "server-authoritative"]).default("last-write-wins"),
   baseVersion: z.number().int().nonnegative().optional(),
-  payload: z.record(z.unknown())
+  payload: z.record(z.string(), z.unknown())
 });
 
 const FriendRequestSchema = z.object({
@@ -185,7 +185,7 @@ const TelemetryRequestSchema = z.object({
   profileId: z.string().min(1),
   eventId: z.string().min(1).max(120).optional(),
   type: z.string().min(1).max(120),
-  payload: z.record(z.union([z.string(), z.number(), z.boolean()]))
+  payload: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
 });
 
 const CrashRequestSchema = z.object({
