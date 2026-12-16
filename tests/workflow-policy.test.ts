@@ -97,6 +97,8 @@ describe("workflow policy", () => {
     expect(sarifJob?.needs).toBe("verify-ubuntu");
     expect(hasPinnedUsesFromRepo(sarifSteps, "actions/upload-artifact")).toBe(true);
     expect(hasPinnedUsesFromRepo(sarifSteps, "github/codeql-action/upload-sarif")).toBe(true);
+    const upload = sarifSteps.find((step) => step.uses?.startsWith("github/codeql-action/upload-sarif@"));
+    expect(upload).not.toHaveProperty("continue-on-error");
     expect(hasRunContaining(sarifSteps, "scan --format sarif")).toBe(true);
     expect(allUsesArePinned(sarifSteps)).toBe(true);
 

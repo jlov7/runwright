@@ -3282,6 +3282,7 @@ describe("cli integration", () => {
     expect(result.status).toBe(2);
     const payload = JSON.parse(result.stdout);
     expect(payload.$schema).toBe("https://json.schemastore.org/sarif-2.1.0.json");
+    expect(payload).not.toHaveProperty("schemaVersion");
     const ruleIds = (payload.runs[0].tool.driver.rules as Array<{ id: string }>).map((rule) => rule.id).sort();
     expect(ruleIds).toEqual(["env-dump-printenv", "privileged-command-sudo", "remote-shell-curl-pipe"]);
 
