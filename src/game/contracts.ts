@@ -85,7 +85,7 @@ export const TelemetryEventSchema = z.object({
   profileId: z.string().min(1),
   eventId: z.string().min(1).max(120).optional(),
   type: z.string().min(1),
-  payload: z.record(z.union([z.string(), z.number(), z.boolean()])),
+  payload: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])),
   createdAt: z.string().min(1)
 });
 

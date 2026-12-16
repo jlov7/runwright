@@ -62,7 +62,7 @@ const DefaultsSchema = z
             message: "allowRuleIds entries must be unique"
           }),
         severityOverrides: z
-          .record(SeverityOverrideValue)
+          .record(z.string(), SeverityOverrideValue)
           .optional()
           .superRefine((overrides, ctx) => {
             if (!overrides) return;
@@ -203,7 +203,7 @@ const ManifestSchema = z
     version: z.literal(1),
     defaults: DefaultsSchema.optional(),
     targets: TargetsSchema.optional(),
-    skillsets: z.record(SkillsetSchema).optional(),
+    skillsets: z.record(z.string(), SkillsetSchema).optional(),
     apply: ApplySchema.optional()
   })
   .strict()
