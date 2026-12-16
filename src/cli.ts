@@ -5541,7 +5541,6 @@ function runScan(args: ParsedArgs, cwd: string, manifest: SkillbaseManifest): {
       payload: {
         $schema: "https://json.schemastore.org/sarif-2.1.0.json",
         version: "2.1.0",
-        schemaVersion: "1.0",
         runs: [
           {
             tool: { driver: { name: "skillbase-scan", rules } },
